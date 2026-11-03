@@ -20,7 +20,9 @@ OMP discovers extensions when a process starts. Start a new OMP process after in
 
 ### Agent orchestration
 
-[`skills/agent-orchestration/SKILL.md`](skills/agent-orchestration/SKILL.md) provides a self-contained OMP operating pattern for bounded work: an executive owns scope, one conductor owns delivery, focused workers handle independent slices, and reviewers remain advisory. It includes role setup, handoff templates, dependency-aware fan-out and isolation guidance, evidence requirements, and graceful versus immediate stop semantics.
+[`skills/agent-orchestration/SKILL.md`](skills/agent-orchestration/SKILL.md) provides an operating policy for direct work and bridge-managed issues. Ordinary work uses proportionate native delegation; an existing issue bridge can coordinate independent executive and conductor participants. The skill covers user-only plan approval, bounded handoffs, advisory review, explicit backup and retention decisions, behavioral verification, and graceful versus immediate stops. It does not install a bridge, scheduler, or custom agent role.
+
+Version 2 replaces the mandatory root-executive/conductor hierarchy with context-dependent roles, keeps engineering choices with the implementation owner, and uses concise decision and evidence reporting instead of fixed status templates. OMP-specific integration guidance points to the live tool schema rather than assuming older coordination tools.
 
 ## Install
 
