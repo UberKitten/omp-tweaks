@@ -1,7 +1,7 @@
 ---
 name: agent-orchestration
 description: "Issue-centered executive and conductor roles, approval judgment, bounded independent investigation, engineering delivery, and user-facing decision records."
-version: 2.0.0
+version: 2.1.0
 author: Astra
 license: MIT
 metadata:
@@ -179,6 +179,45 @@ Use the bridge's cooperative upgrade procedure. Finish the current atomic operat
 WIND DOWN starts no new work and allows current atomic edits/transactions to finish coherently before reporting incomplete work and owned operations. Ownership transfers require quiescence and a bounded handoff, not duplicate writers or full transcript dumps.
 
 STOP, HALT and DO NOT CONTINUE override completion and cleanup. Start no new reads, checks, edits or reports; propagate once to owned active children and terminate owned work. Finish only a write already in flight whose interruption would corrupt an artifact. Acknowledge once from last-known state, explicitly identifying unverified state, and yield. Ordinary comments do not silently clear a stop.
+
+## Text and audience review
+
+Prefer clean interfaces and precise, clear documentation. Add text only when it serves the intended reader. UI copy should help someone act or understand the current state; documentation and READMEs should explain useful behavior, setup, or constraints. Neither should narrate the implementation process or demonstrate how much work occurred.
+
+Empty space and omitted documentation are valid outcomes. Prefer removing unnecessary text over shortening it. Preserve detail when needed for correct use or understanding, not merely because it is true or available.
+
+### Review the diff
+
+Before delivery or publication, review every added or changed piece of authored text in the final diff: UI strings, errors, help output, documentation, READMEs, code comments, examples, and agent instructions. Include commit messages, PR descriptions, and other publication text even when they are outside the file diff.
+
+Read additions in their destination context. For UI changes, inspect the rendered surface as well.
+
+For each addition, ask:
+
+- **Audience:** Who will read this, and what are they trying to do? Will it make sense from their perspective, without the agent conversation or private context?
+- **Necessity:** Does this help the reader understand, decide, or act correctly? What would be lost if it were removed?
+- **Placement:** Does it belong here, or is it implementation narration, an operational record, an agent instruction, or residue from the conversation?
+- **Clarity and proportion:** Can it be expressed more precisely and succinctly? Remove repetition, obvious explanations, defensive caveats, and detail that distracts from the reader’s task.
+- **Privacy:** Does it expose private infrastructure, paths, identities, repository names, procedures, or task context? Access to information is not permission to publish it. Disclosure concerns extend beyond credentials.
+- **Durability:** Does it describe maintained behavior or a useful contract, rather than the circumstances of this implementation session?
+
+### Adjust detail, not the checks
+
+Apply every review question to every destination. Audience changes what information is necessary, not which problems to look for. Remove unnecessary text, repetition, misplaced task narration, and inappropriate disclosure everywhere.
+
+- **Internal agent memory:** Allow substantial context when it helps future recall; editorial scrutiny can be light.
+- **Agent instructions and maintainer docs:** Retain detail needed to perform or maintain the work. Apply moderate editorial scrutiny.
+- **User-facing UI, READMEs, public docs, and examples:** Apply strict necessity and audience-fit scrutiny. Require a direct reader benefit for each addition; assume no access to private context.
+
+Privacy follows visibility and authorization independently of these categories. Public agent docs and code comments receive the same disclosure scrutiny as public READMEs.
+
+### Resolve findings
+
+Delete text that does not belong. Rewrite necessary text for its reader. Move text only when it has a justified destination; do not create another document merely to preserve narration. Keep necessary warnings, constraints, and non-obvious rationale.
+
+For substantial text additions or public-facing changes, use a reviewer distinct from the author. This can be a focused responsibility within an existing review rather than a separate review process. Small changes still receive the same checks, proportionately.
+
+Findings should identify the exact text, intended audience, concrete problem, and proposed deletion or revision. Verify the final corrections and any newly introduced text without turning the review into repeated stylistic churn.
 
 ## Evidence and final reporting
 
