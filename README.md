@@ -24,6 +24,10 @@ OMP discovers extensions when a process starts. Start a new OMP process after in
 
 Version 6.4.0 replaces the earlier issue-bridge model with session-centered ownership. OMP routing uses native task and agent messaging tools; other harnesses can use equivalent nested-agent interfaces. The skill does not install an agent role or scheduler: configure the conductor role and supported tools in your harness.
 
+### Model routing
+
+[`skills/model-routing/SKILL.md`](skills/model-routing/SKILL.md) maps work such as planning, implementation, scouting, and review to a model and reasoning effort. The routing rules work independently of OMP; apply the settings through your harness's own controls.
+
 ## Install
 
 Clone the repository, then configure its directory as an extension path:
