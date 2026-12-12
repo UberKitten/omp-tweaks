@@ -9,12 +9,12 @@ Choose the role by the job being assigned. Apply its model and reasoning effort 
 
 | Role | Use for | Model | Effort |
 |---|---|---|---|
-| Main | User-facing conversation, decisions, and coordination | `gpt-6.2-astra` | medium |
-| Task | Implementation, debugging, and execution, including lead agents responsible for delivery and operators acting on a specific host | `gpt-6.2-sol` | high |
+| Main | User-facing conversation, decisions, and coordination, including lead agents responsible for delivery | `gpt-6.3-astra` | medium |
+| Task | Implementation, debugging, and execution, including operators acting on a specific host | `gpt-6.2-sol` | high |
 | Deep reasoning | Work explicitly routed for sustained analysis | `gpt-6.2-sol` | high |
 | Plan | A dedicated planning session or delegated planning assignment | `gpt-6.2-sol` | high |
-| Review | Independent review of correctness, maintainability, or security | `gpt-6.2-astra` | high |
-| Advisor | A second opinion while another agent retains ownership of the task | `gpt-6.2-astra` | medium |
+| Review | Independent review of correctness, maintainability, or security | `gpt-6.3-astra` | high |
+| Advisor | A second opinion while another agent retains ownership of the task | `gpt-6.3-astra` | medium |
 | Scout | Read-only exploration: locate relevant files, trace existing behavior, and return evidence | `gpt-6-luna` | medium |
 | Mechanical | Apply a fully specified change or collect specified data without making design decisions | `gpt-6-luna` | low |
 | Commit | Draft a commit message from the actual changes | `gpt-6-luna` | low |
