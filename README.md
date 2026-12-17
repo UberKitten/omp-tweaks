@@ -22,7 +22,7 @@ OMP discovers extensions when a process starts. Start a new OMP process after in
 
 [`skills/orchestration/SKILL.md`](skills/orchestration/SKILL.md) defines executive and conductor roles for nested-agent sessions. The executive owns user intent, authority, and acceptance; the conductor owns technical design, implementation, verification, and delivery. It covers bounded handoffs, continuity and ownership transfer, approval judgment, retention, independent review, and stopping safely.
 
-Version 6.4.0 replaces the earlier issue-bridge model with session-centered ownership. OMP routing uses native task and agent messaging tools; other harnesses can use equivalent nested-agent interfaces. The skill does not install an agent role or scheduler: configure the conductor role and supported tools in your harness.
+OMP routing uses native task and agent messaging tools; other harnesses can use equivalent nested-agent interfaces. Configure the conductor role and supported tools in your harness.
 
 ### Model routing
 
@@ -33,14 +33,14 @@ Version 6.4.0 replaces the earlier issue-bridge model with session-centered owne
 Clone the repository, then configure its directory as an extension path:
 
 ```sh
-git clone https://github.com/UberKitten/omp-tweaks.git ~/projects/omp-tweaks
+git clone https://github.com/UberKitten/omp-tweaks.git /path/to/omp-tweaks
 ```
 
 Add the package directory to the `extensions` list in `~/.omp/agent/config.yml`:
 
 ```yaml
 extensions:
-  - ~/projects/omp-tweaks
+  - /path/to/omp-tweaks
 ```
 
 OMP resolves the entries declared in `package.json` under `omp.extensions` and discovers the package's `skills/` directory. Each tweak remains a separate entry, so additional extensions or skills can be added without combining their implementations.
