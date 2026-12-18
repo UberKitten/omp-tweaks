@@ -28,6 +28,12 @@ OMP routing uses native task and agent messaging tools; other harnesses can use 
 
 [`skills/model-routing/SKILL.md`](skills/model-routing/SKILL.md) maps work such as planning, implementation, scouting, and review to a model and reasoning effort. The routing rules work independently of OMP; apply the settings through your harness's own controls.
 
+## Configuration
+
+### Model roles
+
+[`docs/model-roles.md`](docs/model-roles.md) provides the `~/.omp/agent/config.yml` `modelRoles` and `task.agentModelOverrides` configuration implementing the model-routing skill in OMP.
+
 ## Install
 
 Clone the repository, then configure its directory as an extension path:
