@@ -20,6 +20,7 @@ Choose the role by the job being assigned. Apply its model and reasoning effort 
 | Commit | Draft a commit message from the actual changes | `gpt-6-luna` | low |
 | Tiny | Small background jobs such as generating a session title | `gpt-6-luna` | low |
 | Memory | Extract and consolidate retained context in the host's memory workflow | `gpt-6-luna` | high |
+| Refusal fallback | Authorized work refused by the default model (for example credential or security workflows) | `deepseek-v4.1-flash` | max |
 
 ## Routing rules
 
@@ -29,3 +30,4 @@ Choose the role by the job being assigned. Apply its model and reasoning effort 
 - Treat effort as part of the assignment, not a property of the model. Scout and Mechanical use the same model at different efforts.
 - A role selects a model; it does not grant tools, credentials, write access, or permission to delegate or deploy.
 - If the host cannot select a model or effort per task, apply the mapping at session creation where supported. If an exact setting is unavailable, distinguish the requested setting from the one actually used.
+- Use Refusal fallback when the default model refuses legitimate authorized work. Start with a narrow scope covering only the refused slice or phase and return to default roles for unrelated follow-up work; expand Refusal fallback scope if narrow scoping blocks completion. Ask the user before switching to a costlier model or a pay-per-token provider.
