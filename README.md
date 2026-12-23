@@ -1,6 +1,6 @@
 # omp-tweaks
 
-Small, standalone extensions and skills for [Oh My Pi](https://github.com/can1357/oh-my-pi).
+Small, standalone extensions, skills, and agent templates for [Oh My Pi](https://github.com/can1357/oh-my-pi) and other nested-agent harnesses.
 
 ## Extensions
 
@@ -20,9 +20,16 @@ OMP discovers extensions when a process starts. Start a new OMP process after in
 
 ### Orchestration
 
-[`skills/orchestration/SKILL.md`](skills/orchestration/SKILL.md) defines executive and conductor roles for nested-agent sessions. The executive owns user intent, authority, and acceptance; the conductor owns technical design, implementation, verification, and delivery. It covers bounded handoffs, continuity and ownership transfer, approval judgment, retention, independent review, and stopping safely.
+[`skills/orchestration/SKILL.md`](skills/orchestration/SKILL.md) defines lightweight executive, conductor, and worker boundaries for multi-step delegated work, with progressive-disclosure reference guides under `skills/orchestration/references/` covering conductor delivery, lifecycle/follow-ups, quiescent transfer, approval calibration, bounded investigation, and harness-specific routing (`omp`, `claude-code`, and generic nested-agent harnesses).
 
-OMP routing uses native task and agent messaging tools; other harnesses can use equivalent nested-agent interfaces. Configure the conductor role and supported tools in your harness.
+Ready-to-copy conductor agent templates ship in:
+
+- [`agents/omp/conductor.md`](agents/omp/conductor.md) — for OMP (`~/.omp/agent/agents/` or `.omp/agents/`). Set `task.maxRecursionDepth: 2` (or `3`) in `~/.omp/agent/config.yml` if you want nested three-tier conductors (`executive -> conductor -> workers`); OMP's default of `1` runs two-tier (`root -> workers`).
+- [`agents/claude-code/conductor.md`](agents/claude-code/conductor.md) — for Claude Code (`.claude/agents/` or `~/.claude/agents/`).
+
+### Audience review
+
+[`skills/audience-review/SKILL.md`](skills/audience-review/SKILL.md) audits authored text (READMEs, docs, UI strings, CLI help, comments, PRs, commit messages) for audience fit, necessity, placement, clarity, privacy, and durability before delivery or publication, with destination scrutiny tiers in [`skills/audience-review/references/destinations.md`](skills/audience-review/references/destinations.md).
 
 ### Model routing
 
@@ -35,6 +42,8 @@ OMP routing uses native task and agent messaging tools; other harnesses can use 
 [`docs/model-roles.md`](docs/model-roles.md) provides the `~/.omp/agent/config.yml` `modelRoles` and `task.agentModelOverrides` configuration implementing the model-routing skill in OMP.
 
 ## Install
+
+### Oh My Pi (OMP)
 
 Clone the repository, then configure its directory as an extension path:
 
@@ -49,7 +58,11 @@ extensions:
   - /path/to/omp-tweaks
 ```
 
-OMP resolves the entries declared in `package.json` under `omp.extensions` and discovers the package's `skills/` directory. Each tweak remains a separate entry, so additional extensions or skills can be added without combining their implementations.
+OMP resolves the entries declared in `package.json` under `omp.extensions` and discovers the package's `skills/` directory. Copy `agents/omp/conductor.md` into `~/.omp/agent/agents/` (or your project's `.omp/agents/`) to enable the `conductor` agent.
+
+### Other harnesses (Claude Code, Codex, etc.)
+
+Copy or symlink `skills/orchestration/` (and optionally `skills/audience-review/` and `skills/model-routing/`) into your harness's skills directory (for example `~/.claude/skills/` or `.claude/skills/`), and copy `agents/claude-code/conductor.md` into `.claude/agents/` if you want an isolated conductor subagent.
 
 ## License
 
